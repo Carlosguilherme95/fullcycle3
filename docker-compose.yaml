@@ -1,0 +1,65 @@
+# Docker Compose para FullCycle 3 - Sistema de Orders
+
+services:
+  # Serviço de banco de dados PostgreSQL
+  postgres:
+    image: postgres:15-alpine
+    container_name: fullcycle3_postgres
+    environment:
+      POSTGRES_DB: orders_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/migrations:/docker-entrypoint-initdb.d
+    networks:
+      - fullcycle3_network
+
+  # Serviço backend em Go
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: fullcycle3_backend
+    ports:
+      - "8080:8080"
+      - "50051:50051"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: orders_db
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      GRPC_PORT: 50051
+      HTTP_PORT: 8080
+    depends_on:
+      - postgres
+    networks:
+      - fullcycle3_network
+    restart: unless-stopped
+
+  # Serviço frontend em React
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: fullcycle3_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: http://localhost:8080
+      REACT_APP_GRPC_URL: localhost:50051
+    depends_on:
+      - backend
+    networks:
+      - fullcycle3_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  fullcycle3_network:
+    driver: bridge 

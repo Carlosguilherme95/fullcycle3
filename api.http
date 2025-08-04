@@ -1,0 +1,70 @@
+### REST API - Listar Orders
+GET http://localhost:8080/order
+Content-Type: application/json
+
+###
+
+### REST API - Criar Order
+POST http://localhost:8080/order
+Content-Type: application/json
+
+{
+  "customer_name": "João Silva",
+  "product_name": "Notebook Dell Inspiron",
+  "quantity": 2,
+  "total_price": 3500.00,
+  "status": "pending"
+}
+
+###
+
+### REST API - Criar Order 2
+POST http://localhost:8080/order
+Content-Type: application/json
+
+{
+  "customer_name": "Maria Santos",
+  "product_name": "Mouse Wireless Logitech",
+  "quantity": 5,
+  "total_price": 250.00,
+  "status": "completed"
+}
+
+###
+
+### REST API - Criar Order 3
+POST http://localhost:8080/order
+Content-Type: application/json
+
+{
+  "customer_name": "Pedro Oliveira",
+  "product_name": "Teclado Mecânico",
+  "quantity": 1,
+  "total_price": 450.00,
+  "status": "processing"
+}
+
+###
+
+### GraphQL - Listar Orders
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "query { listOrders { id customer_name product_name quantity total_price status created_at } }"
+}
+
+###
+
+### GraphQL - Criar Order
+POST http://localhost:8080/graphql
+Content-Type: application/json
+
+{
+  "query": "mutation { createOrder(input: { customer_name: \"Ana Costa\", product_name: \"Monitor 24\"\", quantity: 1, total_price: 800.00, status: \"pending\" }) { id customer_name product_name quantity total_price status created_at } }"
+}
+
+###
+
+### Health Check
+GET http://localhost:8080/health 

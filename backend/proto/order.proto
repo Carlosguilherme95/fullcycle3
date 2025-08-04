@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package order;
+
+option go_package = "fullcycle3/backend/proto";
+
+// Serviço de Orders
+service OrderService {
+  // Listar todas as orders
+  rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse);
+  
+  // Criar nova order
+  rpc CreateOrder(CreateOrderRequest) returns (CreateOrderResponse);
+}
+
+// Request para listar orders
+message ListOrdersRequest {
+  // Vazio por enquanto, pode ser expandido com filtros
+}
+
+// Response para listar orders
+message ListOrdersResponse {
+  repeated Order orders = 1;
+}
+
+// Request para criar order
+message CreateOrderRequest {
+  string customer_name = 1;
+  string product_name = 2;
+  int32 quantity = 3;
+  double total_price = 4;
+  string status = 5;
+}
+
+// Response para criar order
+message CreateOrderResponse {
+  Order order = 1;
+}
+
+// Modelo de Order
+message Order {
+  string id = 1;
+  string customer_name = 2;
+  string product_name = 3;
+  int32 quantity = 4;
+  double total_price = 5;
+  string status = 6;
+  string created_at = 7;
+  string updated_at = 8;
+} 
